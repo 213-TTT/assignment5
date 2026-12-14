@@ -859,21 +859,21 @@ button.btn:focus-visible {
 .gift-ribbon-h {
   left: 0;
   right: 0;
-  top: 44.5%;
+  top: 32%;
   height: 11%;
 }
 /* 竖着的丝带 */
 .gift-ribbon-v {
   top: 0;
   bottom: 0;
-  left: 44.5%;
+  left: 38%;
   width: 11%;
 }
 
 .gift-bow-btn {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 38%;
+  top: 32%;
   z-index: 4;
   padding: 0;
   border: 0;
