@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Shell from '../components/Shell.jsx';
 import WorkCard from '../components/WorkCard.jsx';
 import ResumeBody from '../components/ResumeBody.jsx';
+import GiftIntro from '../components/GiftIntro.jsx';
 import Bow from '../components/Bow.jsx';
 import { profile, works } from '../data.js';
 
@@ -10,6 +11,27 @@ const PREVIEW_COUNT = 2;
 
 export default function Home() {
   const [expanded, setExpanded] = useState(false);
+  // 导入页：本次会话只出现一次；访问 ?intro=1 可强制显示
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const force = new URLSearchParams(window.location.search).get('intro');
+    if (force === '1') return true;
+    try {
+      return !window.sessionStorage.getItem('giftIntroDone');
+    } catch {
+      return true;
+    }
+  });
+
+  const finishIntro = () => {
+    try {
+      window.sessionStorage.setItem('giftIntroDone', '1');
+    } catch {
+      /* 忽略隐私模式下的存储异常 */
+    }
+    setShowIntro(false);
+  };
+
   const shownWorks = expanded ? works : works.slice(0, PREVIEW_COUNT);
   const restCount = works.length - PREVIEW_COUNT;
 
@@ -26,6 +48,7 @@ export default function Home() {
 
   return (
     <Shell active="index.html">
+      {showIntro && <GiftIntro onDone={finishIntro} />}
       <header className="hero">
         <div className="dot-disc half hero-dot" aria-hidden="true" />
         <div className="hero-content">
