@@ -48,7 +48,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
-          <Bow size={400} solid className="hero-big-bow" />
+          <Bow size={260} className="hero-big-bow" />
         </div>
         <div className="hero-scroll">Scroll ↓</div>
       </header>
