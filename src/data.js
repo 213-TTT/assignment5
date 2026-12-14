@@ -21,8 +21,8 @@ export const profile = {
       name: '绿豆糕',
       id: '1881767160',
       shot: 'douyin.png',
-      // 抖音主页分享短链（会跳转到主页）
-      url: 'https://v.douyin.com/_eFg0_wnHzw/',
+      // 抖音主页直达（sec_uid）；短链备份：https://v.douyin.com/_eFg0_wnHzw/
+      url: 'https://www.douyin.com/user/MS4wLjABAAAAah8gnooy1NMSNx4hx6Nur6sbqnLKKnjuV5cdTL2VJQM',
     },
   },
   avatar: 'avatar.jpg',
