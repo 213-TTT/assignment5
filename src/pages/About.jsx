@@ -60,17 +60,29 @@ export default function About() {
                 >
                   ⌘ GitHub
                 </a>
-                <span className="chip">
+                <a
+                  className="chip"
+                  href={profile.contact.douyin.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   ♪ 抖音 · {profile.contact.douyin.name}（{profile.contact.douyin.id}）
-                </span>
+                </a>
               </div>
             </div>
             <div className="reveal" style={{ display: 'flex', justifyContent: 'center' }}>
-              <img
-                className="douyin-shot"
-                src={img(profile.contact.douyin.shot)}
-                alt="抖音主页截图"
-              />
+              <a
+                href={profile.contact.douyin.url}
+                target="_blank"
+                rel="noreferrer"
+                title="前往抖音主页"
+              >
+                <img
+                  className="douyin-shot"
+                  src={img(profile.contact.douyin.shot)}
+                  alt="抖音主页截图"
+                />
+              </a>
             </div>
           </div>
         </div>
