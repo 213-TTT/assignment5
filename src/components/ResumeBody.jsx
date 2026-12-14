@@ -100,7 +100,16 @@ export default function ResumeBody({ showContact = true }) {
                 {profile.contact.github}
               </a>
               <br />
-              抖音：{profile.contact.douyin.name}（抖音号 {profile.contact.douyin.id}）
+              抖音：
+              <a
+                href={profile.contact.douyin.url}
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: 'underline' }}
+              >
+                {profile.contact.douyin.name}
+              </a>
+              （抖音号 {profile.contact.douyin.id}）
             </p>
           </div>
         )}
