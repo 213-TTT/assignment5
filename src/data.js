@@ -21,8 +21,8 @@ export const profile = {
       name: '绿豆糕',
       id: '1881767160',
       shot: 'douyin.png',
-      // 抖音网页版主页需 sec_uid，这里按抖音号搜索直达；拿到主页分享链接后可替换
-      url: 'https://www.douyin.com/search/1881767160?type=user',
+      // 抖音主页分享短链（会跳转到主页）
+      url: 'https://v.douyin.com/_eFg0_wnHzw/',
     },
   },
   avatar: 'avatar.jpg',
