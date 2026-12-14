@@ -1,10 +1,30 @@
+import { useEffect, useState } from 'react';
 import Shell from '../components/Shell.jsx';
 import ThreeScene from '../components/ThreeScene.jsx';
 import WorkCard from '../components/WorkCard.jsx';
+import ResumeBody from '../components/ResumeBody.jsx';
 import Bow from '../components/Bow.jsx';
 import { profile, works } from '../data.js';
 
+// 首页默认展示的作品数量，其余通过「展开更多」显示
+const PREVIEW_COUNT = 2;
+
 export default function Home() {
+  const [expanded, setExpanded] = useState(false);
+  const shownWorks = expanded ? works : works.slice(0, PREVIEW_COUNT);
+  const restCount = works.length - PREVIEW_COUNT;
+
+  // 展开后新插入的卡片需要补上 reveal 的显示态
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const raf = requestAnimationFrame(() => {
+      document
+        .querySelectorAll('#works .reveal:not(.in)')
+        .forEach((el) => el.classList.add('in'));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [expanded]);
+
   return (
     <Shell active="index.html">
       <header className="hero">
@@ -18,55 +38,70 @@ export default function Home() {
             <br />
             <span className="accent">“新”新传人</span>
           </h1>
-          <p className="hero-sub reveal in">{profile.intro}</p>
+          <p className="hero-sub reveal in">
+            高誉奇 Yuki · 西北大学 2025 级 网络与新媒体（智能传播方向）
+          </p>
           <div className="hero-ctas reveal in">
-            <a className="btn btn-primary" href="index02.html">
-              浏览作品集 →
+            <a className="btn btn-primary" href="#resume">
+              查看简历 ↓
             </a>
-            <a className="btn btn-ghost" href="index01.html">
-              我的简历
+            <a className="btn btn-ghost" href="#works">
+              作品集
             </a>
           </div>
         </div>
         <div className="hero-scroll">Scroll ↓</div>
       </header>
 
-      <section className="section">
+      {/* 01 个人简历：首页主体 */}
+      <section className="section" id="resume">
         <div className="container">
           <div className="section-head reveal">
             <Bow size={34} className="head-bow" />
             <span className="index">01</span>
-            <h2>精选作品</h2>
+            <h2>个人简历</h2>
             <div className="spacer" />
-            <span className="note">Selected Works</span>
+            <span className="note">Curriculum Vitae</span>
           </div>
-          <div className="works-grid">
-            {works.map((w) => (
-              <WorkCard key={w.num} work={w} />
-            ))}
+          <ResumeBody showContact={false} />
+          <div className="reveal center" style={{ marginTop: 8 }}>
+            <a className="btn btn-ghost" href="index01.html">
+              查看完整简历 →
+            </a>
           </div>
         </div>
       </section>
 
       <div className="dot-band" aria-hidden="true" />
 
-      <section className="section alt">
-        <div className="container center">
-          <div className="reveal">
-            <Bow size={52} sway style={{ marginBottom: 14 }} />
-            <h2 style={{ marginBottom: 16 }}>想了解更多？</h2>
-            <p
-              style={{
-                color: 'var(--ink-2)',
-                maxWidth: 540,
-                margin: '0 auto 28px',
-              }}
+      {/* 02 作品集：默认收起，展开更多 */}
+      <section className="section alt" id="works">
+        <div className="container">
+          <div className="section-head reveal">
+            <Bow size={34} className="head-bow" />
+            <span className="index">02</span>
+            <h2>作品集</h2>
+            <div className="spacer" />
+            <span className="note">
+              Selected Works · {shownWorks.length}/{works.length}
+            </span>
+          </div>
+          <div className="works-grid">
+            {shownWorks.map((w) => (
+              <WorkCard key={w.num} work={w} />
+            ))}
+          </div>
+          <div className="reveal center" style={{ marginTop: 36 }}>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
             >
-              在简历页查看我的教育背景、技能与荣誉，或在关于页找到我的联系方式与摄影作品。
-            </p>
-            <a className="btn btn-ghost" href="index01.html">
-              查看简历
-            </a>
+              {expanded
+                ? '收起 ↑'
+                : `展开更多作品（还有 ${restCount} 个）↓`}
+            </button>
           </div>
         </div>
       </section>
