@@ -30,7 +30,14 @@ export default function Resume() {
               >
                 ⌘ GitHub
               </a>
-              <span className="chip">♪ 抖音 · {profile.contact.douyin.name}</span>
+              <a
+                className="chip"
+                href={profile.contact.douyin.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                ♪ 抖音 · {profile.contact.douyin.name}
+              </a>
             </div>
           </div>
         </div>
