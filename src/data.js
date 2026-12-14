@@ -17,7 +17,13 @@ export const profile = {
   contact: {
     email: 'g2643702793@163.com',
     github: 'https://github.com/213-TTT',
-    douyin: { name: '绿豆糕', id: '1881767160', shot: 'douyin.png' },
+    douyin: {
+      name: '绿豆糕',
+      id: '1881767160',
+      shot: 'douyin.png',
+      // 抖音网页版主页需 sec_uid，这里按抖音号搜索直达；拿到主页分享链接后可替换
+      url: 'https://www.douyin.com/search/1881767160?type=user',
+    },
   },
   avatar: 'avatar.jpg',
 };
