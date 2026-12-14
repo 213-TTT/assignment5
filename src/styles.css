@@ -881,7 +881,7 @@ button.btn:focus-visible {
   line-height: 0;
   cursor: pointer;
   /* 按「结」而非整体中心对齐：结位于 viewBox 高度 58/140 = 41.4% 处 */
-  transform: translate(-50%, -49%);
+  transform: translate(-50%, -28.5%);
   transition: transform 0.45s var(--ease), opacity 0.7s var(--ease);
 }
 .gift-bow-btn .bow {
@@ -892,10 +892,10 @@ button.btn:focus-visible {
     drop-shadow(0 8px 12px rgba(20, 20, 20, 0.25));
 }
 .gift-bow-btn:hover {
-  transform: translate(-50%, -49%) scale(1.05) rotate(-2deg);
+  transform: translate(-50%, -28.5%) scale(1.05) rotate(-2deg);
 }
 .gift-bow-btn:active {
-  transform: translate(-50%, -49%) scale(0.97);
+  transform: translate(-50%, -28.5%) scale(0.97);
 }
 .gift-bow-btn:focus-visible {
   outline: 2px solid var(--ink);
