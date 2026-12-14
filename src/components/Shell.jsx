@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Bow from './Bow.jsx';
 import { navItems } from '../data.js';
 
 const currentPage = () => {
@@ -48,6 +49,7 @@ export default function Shell({ children, active }) {
       <nav id="site-nav" className="nav">
         <div className="nav-inner">
           <a className="brand" href="index.html">
+            <Bow size={26} className="brand-bow" />
             高誉奇 <small>Yuki</small>
           </a>
           <ul className="nav-links">
@@ -62,9 +64,11 @@ export default function Shell({ children, active }) {
         </div>
       </nav>
       <main>{children}</main>
+      <div className="dot-band" aria-hidden="true" />
       <footer className="footer">
         <div className="container footer-inner">
-          <span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <Bow size={24} />
             © {new Date().getFullYear()} 高誉奇 Yuki · 网络与新媒体（智能传播）
           </span>
           <span>

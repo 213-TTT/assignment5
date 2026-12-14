@@ -1,6 +1,7 @@
 import Shell from '../components/Shell.jsx';
 import ThreeScene from '../components/ThreeScene.jsx';
 import WorkCard from '../components/WorkCard.jsx';
+import Bow from '../components/Bow.jsx';
 import { profile, works } from '../data.js';
 
 export default function Home() {
@@ -8,7 +9,9 @@ export default function Home() {
     <Shell active="index.html">
       <header className="hero">
         <ThreeScene />
+        <div className="dot-disc half hero-dot" aria-hidden="true" />
         <div className="hero-content">
+          <Bow size={100} sway className="hero-bow" />
           <span className="hero-eyebrow reveal in">Personal Site · 2025</span>
           <h1 className="reveal in">
             探索多元边界的
@@ -31,6 +34,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
+            <Bow size={34} className="head-bow" />
             <span className="index">01</span>
             <h2>精选作品</h2>
             <div className="spacer" />
@@ -44,9 +48,12 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="dot-band" aria-hidden="true" />
+
       <section className="section alt">
         <div className="container center">
           <div className="reveal">
+            <Bow size={52} sway style={{ marginBottom: 14 }} />
             <h2 style={{ marginBottom: 16 }}>想了解更多？</h2>
             <p
               style={{

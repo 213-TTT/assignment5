@@ -1,3 +1,5 @@
+import Bow from './Bow.jsx';
+
 export default function WorkCard({ work }) {
   return (
     <a
@@ -6,6 +8,9 @@ export default function WorkCard({ work }) {
       target="_blank"
       rel="noreferrer"
     >
+      <span className="bow-sticker" aria-hidden="true">
+        <Bow size={34} />
+      </span>
       <div className="num">{work.num}</div>
       <div className="tag-row">
         {work.tags.map((t) => (

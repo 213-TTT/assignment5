@@ -639,6 +639,122 @@ a.chip:hover {
   transform: none;
 }
 
+/* ---------- 蝴蝶结（BOW） ---------- */
+.bow {
+  color: var(--ink);
+  display: inline-block;
+  vertical-align: middle;
+  pointer-events: none;
+  overflow: visible;
+}
+.bow-sway {
+  transform-origin: 60px 44px;
+  animation: bowSway 5.2s var(--ease) infinite;
+}
+@keyframes bowSway {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.035); }
+}
+
+/* 贴纸式蝴蝶结：吸附在卡片 / 头像的角上 */
+.bow-sticker {
+  position: absolute;
+  display: inline-flex;
+  padding: 5px;
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: 0 10px 20px -12px rgba(20, 20, 20, 0.55);
+  z-index: 3;
+  transition: transform 0.5s var(--ease);
+}
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.avatar-bow {
+  top: -16px;
+  right: -16px;
+  transform: rotate(10deg);
+}
+.avatar-wrap:hover .avatar-bow {
+  transform: rotate(-8deg) scale(1.08);
+}
+.work-card .bow-sticker {
+  top: 22px;
+  right: 22px;
+  transform: rotate(8deg);
+}
+.work-card:hover .bow-sticker {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+/* 标题区小蝴蝶结 */
+.head-bow {
+  align-self: center;
+  margin-right: -4px;
+  color: var(--ink);
+}
+.brand-bow {
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ---------- 波点（DOT） ---------- */
+/* 波点分隔带 */
+.dot-band {
+  height: 15px;
+  background-image: radial-gradient(var(--ink) 2px, transparent 2px);
+  background-size: 15px 15px;
+  background-position: center;
+  opacity: 0.16;
+}
+/* 波点圆盘装饰 */
+.dot-disc {
+  position: absolute;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background-image: radial-gradient(var(--ink) 2.8px, transparent 2.8px);
+  background-size: 19px 19px;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 1;
+}
+/* 半圆波点（首屏角落） */
+.dot-disc.half {
+  width: 300px;
+  height: 300px;
+  opacity: 0.16;
+}
+/* 波点小方块：用在章节编号旁 */
+.dot-tile {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background-image: radial-gradient(var(--ink) 1.6px, transparent 1.6px);
+  background-size: 7px 7px;
+  opacity: 0.55;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+/* 首屏蝴蝶结 */
+.hero-bow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.hero-dot {
+  right: -40px;
+  bottom: -60px;
+}
+
 /* ---------- 杂项 ---------- */
 .center {
   text-align: center;

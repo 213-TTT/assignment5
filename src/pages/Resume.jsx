@@ -1,4 +1,5 @@
 import Shell from '../components/Shell.jsx';
+import Bow from '../components/Bow.jsx';
 import { profile, skills, honors, hobbies, img } from '../data.js';
 
 export default function Resume() {
@@ -6,7 +7,12 @@ export default function Resume() {
     <Shell active="index01.html">
       <header className="resume-head">
         <div className="container resume-head-inner">
-          <img className="avatar reveal in" src={img(profile.avatar)} alt="高誉奇" />
+          <div className="avatar-wrap reveal in">
+            <img className="avatar" src={img(profile.avatar)} alt="高誉奇" />
+            <span className="bow-sticker avatar-bow" aria-hidden="true">
+              <Bow size={38} />
+            </span>
+          </div>
           <div className="reveal in">
             <div className="en">Curriculum Vitae</div>
             <h1>{profile.name}</h1>

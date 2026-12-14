@@ -1,4 +1,5 @@
 import Shell from '../components/Shell.jsx';
+import Bow from '../components/Bow.jsx';
 import { profile, img } from '../data.js';
 
 export default function About() {
@@ -6,6 +7,7 @@ export default function About() {
     <Shell active="index03.html">
       <header className="about-lead">
         <div className="container">
+          <Bow size={84} sway className="hero-bow reveal in" />
           <div
             className="en reveal in"
             style={{
@@ -27,6 +29,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
+            <span className="dot-tile" aria-hidden="true" />
             <span className="index">01</span>
             <h2>联系方式</h2>
             <div className="spacer" />
@@ -76,6 +79,7 @@ export default function About() {
       <section className="section alt">
         <div className="container">
           <div className="section-head reveal">
+            <Bow size={32} className="head-bow" />
             <span className="index">02</span>
             <h2>摄影作品</h2>
             <div className="spacer" />
@@ -99,6 +103,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
+            <span className="dot-tile" aria-hidden="true" />
             <span className="index">03</span>
             <h2>关于这个站点</h2>
             <div className="spacer" />

@@ -1,5 +1,6 @@
 import Shell from '../components/Shell.jsx';
 import WorkCard from '../components/WorkCard.jsx';
+import Bow from '../components/Bow.jsx';
 import { works } from '../data.js';
 
 export default function Works() {
@@ -7,6 +8,7 @@ export default function Works() {
     <Shell active="index02.html">
       <header className="resume-head">
         <div className="container">
+          <Bow size={78} sway className="hero-bow reveal in" />
           <div className="en reveal in" style={{ letterSpacing: '0.3em', color: 'var(--muted)', fontSize: 13, textTransform: 'uppercase' }}>
             Portfolio
           </div>
