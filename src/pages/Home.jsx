@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import Shell from '../components/Shell.jsx';
-import ThreeScene from '../components/ThreeScene.jsx';
 import WorkCard from '../components/WorkCard.jsx';
 import ResumeBody from '../components/ResumeBody.jsx';
 import Bow from '../components/Bow.jsx';
@@ -28,10 +27,8 @@ export default function Home() {
   return (
     <Shell active="index.html">
       <header className="hero">
-        <ThreeScene />
         <div className="dot-disc half hero-dot" aria-hidden="true" />
         <div className="hero-content">
-          <Bow size={100} sway className="hero-bow" />
           <span className="hero-eyebrow reveal in">Personal Site · 2025</span>
           <h1 className="reveal in">
             探索多元边界的
@@ -49,6 +46,9 @@ export default function Home() {
               作品集
             </a>
           </div>
+        </div>
+        <div className="hero-visual" aria-hidden="true">
+          <Bow size={400} solid className="hero-big-bow" />
         </div>
         <div className="hero-scroll">Scroll ↓</div>
       </header>
