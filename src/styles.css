@@ -679,10 +679,7 @@ a:focus-visible > .douyin-shot {
   flex: 0 0 auto;
   line-height: 1;
   color: var(--ink);
-  /* 把彩色 emoji 压成纯黑剪影，形状沿用系统 🎀 */
-  filter: grayscale(1) brightness(0);
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
-    "Segoe UI Symbol", sans-serif;
+  overflow: visible;
 }
 .bow-sway {
   transform-origin: center;
@@ -812,6 +809,152 @@ button.btn {
 button.btn:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* ---------- 导入页 · 礼盒 ---------- */
+.gift-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  background: var(--paper-2);
+  transition: opacity 0.7s var(--ease), visibility 0.7s;
+}
+.gift-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+.gift-intro.is-opening {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0.6s;
+}
+
+.gift-stage {
+  position: relative;
+  width: 340px;
+  height: 420px;
+}
+
+.gift-box {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 300px;
+  height: 200px;
+  transform: translateX(-50%);
+}
+
+.gift-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -12px;
+  right: -12px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--ink);
+  z-index: 3;
+  transform-origin: 10% center;
+  transition: transform 0.8s var(--ease);
+}
+
+.gift-ribbon {
+  position: absolute;
+  background: var(--paper);
+  z-index: 2;
+  transition: transform 0.9s var(--ease), opacity 0.6s var(--ease);
+}
+.gift-ribbon-h {
+  left: -12px;
+  right: -12px;
+  top: 66px;
+  height: 20px;
+}
+.gift-ribbon-v {
+  top: 0;
+  left: 50%;
+  width: 20px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.gift-bow-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 200px;
+  z-index: 4;
+  padding: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, 10%);
+  transition: transform 0.5s var(--ease), opacity 0.8s var(--ease);
+}
+.gift-bow-btn:hover {
+  transform: translate(-50%, 4%) scale(1.04);
+}
+.gift-bow-btn:active {
+  transform: translate(-50%, 4%) scale(0.97);
+}
+.gift-bow-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* 拆开动画 */
+.is-opening .gift-bow-btn {
+  transform: translate(-50%, -220%) rotate(-26deg);
+  opacity: 0;
+}
+.is-opening .gift-lid {
+  transform: translate(-12px, -74px) rotate(-10deg);
+}
+.is-opening .gift-ribbon-h {
+  transform: translateY(230px) rotate(7deg);
+  opacity: 0;
+}
+.is-opening .gift-ribbon-v {
+  transform: translate(-50%, 230px);
+  opacity: 0;
+}
+
+.gift-hint {
+  position: relative;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+  animation: hintPulse 2.4s var(--ease) infinite;
+}
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .gift-stage {
+    transform: scale(0.85);
+  }
 }
 
 /* ---------- 杂项 ---------- */
