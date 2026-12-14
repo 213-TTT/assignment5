@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Bow from './Bow.jsx';
 
-// 导入页：黑色礼盒 + 蝴蝶结，点击蝴蝶结扯下丝带进入首页
+// 导入页：俯视礼盒（白盒面 + 黑边框 + 黑色十字丝带），点击蝴蝶结扯下丝带进入首页
 export default function GiftIntro({ onDone }) {
   const [opening, setOpening] = useState(false);
 
@@ -20,21 +20,16 @@ export default function GiftIntro({ onDone }) {
 
   return (
     <div className={`gift-intro${opening ? ' is-opening' : ''}`}>
-      <div className="gift-stage">
-        <div className="gift-box">
-          <div className="gift-body" />
-          <div className="gift-ribbon gift-ribbon-h" />
-          <div className="gift-ribbon gift-ribbon-v" />
-          <div className="gift-lid" />
-        </div>
-
+      <div className="gift-top">
+        <div className="gift-ribbon gift-ribbon-h" />
+        <div className="gift-ribbon gift-ribbon-v" />
         <button
           type="button"
           className="gift-bow-btn"
           onClick={open}
           aria-label="点击蝴蝶结拆开礼物"
         >
-          <Bow size={220} tails />
+          <Bow size={260} />
         </button>
       </div>
 
