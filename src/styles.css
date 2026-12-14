@@ -175,9 +175,7 @@ h4 {
 }
 .hero-big-bow {
   display: block;
-  width: clamp(200px, 26vw, 400px);
-  height: auto;
-  color: var(--ink);
+  line-height: 1;
 }
 @keyframes heroFloat {
   0%,
@@ -198,7 +196,7 @@ h4 {
     justify-content: center;
   }
   .hero-big-bow {
-    width: 240px;
+    font-size: 180px !important;
   }
 }
 .hero::after {
@@ -677,14 +675,17 @@ a:focus-visible > .douyin-shot {
 
 /* ---------- 蝴蝶结（BOW） ---------- */
 .bow {
-  color: var(--ink);
   display: inline-block;
-  vertical-align: middle;
-  pointer-events: none;
-  overflow: visible;
+  flex: 0 0 auto;
+  line-height: 1;
+  color: var(--ink);
+  /* 把彩色 emoji 压成纯黑剪影，形状沿用系统 🎀 */
+  filter: grayscale(1) brightness(0);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+    "Segoe UI Symbol", sans-serif;
 }
 .bow-sway {
-  transform-origin: 60px 44px;
+  transform-origin: center;
   animation: bowSway 5.2s var(--ease) infinite;
 }
 @keyframes bowSway {
