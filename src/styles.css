@@ -584,6 +584,12 @@ a.chip:hover {
   border: 1px solid var(--line-2);
   box-shadow: 0 20px 40px -22px rgba(20, 20, 20, 0.4);
   transform: rotate(2deg);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+a:hover > .douyin-shot,
+a:focus-visible > .douyin-shot {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 28px 50px -24px rgba(20, 20, 20, 0.5);
 }
 .photo-grid {
   display: grid;
