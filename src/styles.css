@@ -838,108 +838,96 @@ button.btn:focus-visible {
   transition-delay: 0.6s;
 }
 
-.gift-stage {
+/* 俯视礼盒：一块白色平面，只有十字丝带与蝴蝶结 */
+.gift-top {
   position: relative;
-  width: 340px;
-  height: 420px;
-}
-
-.gift-box {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 300px;
-  height: 200px;
-  transform: translateX(-50%);
-}
-
-.gift-body {
-  position: absolute;
-  inset: 0;
-  border-radius: 4px;
-  background: var(--ink);
-}
-
-.gift-lid {
-  position: absolute;
-  top: 0;
-  left: -12px;
-  right: -12px;
-  height: 44px;
-  border-radius: 4px;
-  background: var(--ink);
-  z-index: 3;
-  transform-origin: 10% center;
-  transition: transform 0.8s var(--ease);
+  width: min(86vmin, 700px);
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 34px 70px -46px rgba(20, 20, 20, 0.35);
+  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
 }
 
 .gift-ribbon {
   position: absolute;
-  background: var(--paper);
+  background: var(--ink);
   z-index: 2;
-  transition: transform 0.9s var(--ease), opacity 0.6s var(--ease);
+  transition: transform 0.85s var(--ease), opacity 0.5s var(--ease);
 }
+/* 横着的丝带 */
 .gift-ribbon-h {
-  left: -12px;
-  right: -12px;
-  top: 66px;
-  height: 20px;
+  left: 0;
+  right: 0;
+  top: 44.5%;
+  height: 11%;
 }
+/* 竖着的丝带 */
 .gift-ribbon-v {
   top: 0;
-  left: 50%;
-  width: 20px;
-  height: 100%;
-  transform: translateX(-50%);
+  bottom: 0;
+  left: 44.5%;
+  width: 11%;
 }
 
 .gift-bow-btn {
   position: absolute;
   left: 50%;
-  bottom: 200px;
+  top: 50%;
   z-index: 4;
-  padding: 8px;
+  padding: 0;
   border: 0;
   background: none;
+  line-height: 0;
   cursor: pointer;
-  transform: translate(-50%, 10%);
-  transition: transform 0.5s var(--ease), opacity 0.8s var(--ease);
+  transform: translate(-50%, -50%);
+  transition: transform 0.45s var(--ease), opacity 0.7s var(--ease);
+}
+.gift-bow-btn .bow {
+  width: 36vmin;
+  height: auto;
+  /* 白色描边，让黑色蝴蝶结从黑色丝带上分离出来 */
+  filter: drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 3px var(--paper))
+    drop-shadow(0 8px 12px rgba(20, 20, 20, 0.25));
 }
 .gift-bow-btn:hover {
-  transform: translate(-50%, 4%) scale(1.04);
+  transform: translate(-50%, -50%) scale(1.05) rotate(-2deg);
 }
 .gift-bow-btn:active {
-  transform: translate(-50%, 4%) scale(0.97);
+  transform: translate(-50%, -50%) scale(0.97);
 }
 .gift-bow-btn:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 6px;
+  outline-offset: 10px;
+  border-radius: 8px;
 }
 
-/* 拆开动画 */
+/* 拆开动画：蝴蝶结飞走 → 丝带抽走 → 整盒淡出 */
 .is-opening .gift-bow-btn {
-  transform: translate(-50%, -220%) rotate(-26deg);
+  transform: translate(-50%, -260%) rotate(-22deg);
   opacity: 0;
 }
-.is-opening .gift-lid {
-  transform: translate(-12px, -74px) rotate(-10deg);
-}
 .is-opening .gift-ribbon-h {
-  transform: translateY(230px) rotate(7deg);
+  transform: translateX(-115%) rotate(-8deg);
   opacity: 0;
 }
 .is-opening .gift-ribbon-v {
-  transform: translate(-50%, 230px);
+  transform: translateY(-115%) rotate(8deg);
   opacity: 0;
+}
+.is-opening .gift-top {
+  transform: scale(1.05);
+  opacity: 0;
+  transition-delay: 0.45s;
 }
 
 .gift-hint {
   position: relative;
   font-size: 12px;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   color: var(--muted);
-  text-transform: uppercase;
   animation: hintPulse 2.4s var(--ease) infinite;
+  margin-top: 30px;
 }
 @keyframes hintPulse {
   0%,
@@ -948,12 +936,6 @@ button.btn:focus-visible {
   }
   50% {
     opacity: 1;
-  }
-}
-
-@media (max-width: 420px) {
-  .gift-stage {
-    transform: scale(0.85);
   }
 }
 
