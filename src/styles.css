@@ -870,7 +870,7 @@ button.btn:focus-visible {
   transition: transform 0.45s var(--ease), opacity 0.7s var(--ease);
 }
 .gift-bow-btn .bow {
-  width: 36vmin;
+  width: 48vmin;
   height: auto;
   /* 白色描边，让黑色蝴蝶结从黑色丝带上分离出来 */
   filter: drop-shadow(0 0 3px var(--paper)) drop-shadow(0 0 3px var(--paper))
