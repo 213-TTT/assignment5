@@ -997,7 +997,7 @@ button.btn:focus-visible {
 
 .gift-hint {
   position: absolute;
-  top: 38%;
+  top: 62%;
   left: calc(38% + 5vmin);
   right: 5vw;
   text-align: left;
