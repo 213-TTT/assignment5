@@ -997,12 +997,12 @@ button.btn:focus-visible {
 
 .gift-hint {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6vh;
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 0.28em;
+  top: 38%;
+  left: calc(38% + 5vmin);
+  right: 5vw;
+  text-align: left;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
   color: var(--muted);
   animation: hintPulse 2.4s var(--ease) infinite;
 }
