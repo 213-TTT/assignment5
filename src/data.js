@@ -90,39 +90,112 @@ export const works = [
 export const mcWorks = [
   {
     num: '01',
-    title: '作品名称待补充',
-    desc: '一句话说明这个作品的画面与空间层次（待补充）。',
-    video: '',
-    poster: '',
+    title: '初代小偶像们',
+    desc: '用 Mental Canvas 分层绘制空间场景，导出后再用剪映做节奏与调色。原始工程文件已遗失，成品可在抖音观看。',
+    video: 'mc-01.mp4',
+    poster: 'poster-mc-01.jpg',
+    link: 'https://v.douyin.com/IxdM8N2_Ow4/',
+    linkLabel: '在抖音观看',
+    tags: ['#偶像活动', '#mentalcanvas'],
+    stats: '抖音 220+ 赞 · 小红书 92 赞',
   },
   {
     num: '02',
-    title: '作品名称待补充',
-    desc: '一句话说明这个作品的画面与空间层次（待补充）。',
-    video: '',
-    poster: '',
+    title: '栉名安娜',
+    desc: '以《K》中栉名安娜为原型的二创短片，素材来源于网络。Mental Canvas 分层绘制空间场景，导出后经剪映完成。',
+    video: 'mc-02.mp4',
+    poster: 'poster-mc-02.jpg',
+    link: 'https://xhslink.com/o/1gXfwDs614s',
+    linkLabel: '在小红书查看',
+    tags: ['#栉名安娜', '#mentalcanvas'],
+    stats: '小红书 921 浏览 · 189 赞（赞比高）',
   },
 ];
 
-// 流量较好的短视频：封面图放进 public/images/，link 填抖音视频链接
+// 播放量格式化：过万显示为 x.x 万
+export const fmtNum = (n) =>
+  n >= 10000 ? `${(n / 10000).toFixed(1)} 万` : String(n);
+
+// 流量较好的短视频：三平台数据（数据取自各平台后台截图）
 export const shorts = [
   {
     num: '01',
-    title: '视频标题待补充',
-    desc: '这条视频的内容概述（待补充）。',
+    title: '神女落泪',
+    date: '2026-01-14',
+    desc: '名井南（Mina）向的情绪剪辑，抖音单条播放 8.2 万，是账号里数据最好的一条。',
+    tags: ['#名井南', '#mina', '#twice', '#kpop'],
     cover: '',
+    video: 'short-01.mp4',
+    poster: 'poster-short-01.jpg',
     link: '',
-    like: '—',
-    play: '—',
+    platforms: [
+      { name: '抖音', play: 82000, like: 8909, comment: 111, save: 388, share: 859 },
+      { name: '小红书', play: 2236, like: 397 },
+      { name: '视频号', play: 614, like: 13, recommend: 34, share: 2, comment: 0 },
+    ],
   },
   {
     num: '02',
-    title: '视频标题待补充',
-    desc: '这条视频的内容概述（待补充）。',
+    title: '闪耀登场',
+    date: '2026-01-30',
+    desc: '同系列的第二条，在视频号与小红书表现突出，三平台合计播放超过 18 万。',
+    tags: ['#名井南', '#mina', '#twice', '#kpop'],
     cover: '',
+    video: 'short-02.mp4',
+    poster: 'poster-short-02.jpg',
     link: '',
-    like: '—',
-    play: '—',
+    platforms: [
+      { name: '抖音', play: 34000, like: 1046, comment: 2, save: 142, share: 41 },
+      { name: '小红书', play: 78403, like: 1664 },
+      { name: '视频号', play: 72100, like: 658, recommend: 1321, share: 278, comment: 15 },
+    ],
+  },
+];
+
+// 图文作品：封面图放进 public/images/，link 填对应笔记链接
+// 数据字段可写 play / like / comment / save / share，填了哪个就显示哪个
+export const posts = [
+  {
+    num: '01',
+    title: '杨玉环 0212 生日快乐',
+    platform: '抖音',
+    desc: '为《王者荣耀》杨玉环做的生日贺图，2 月 12 日发布。',
+    cover: 'post-01.jpg',
+    link: 'https://v.douyin.com/1zARyE2DGno/',
+    tags: ['#杨玉环', '#王者荣耀', '#生贺'],
+    play: 9043,
+    like: 875,
+    comment: 47,
+    save: 8,
+    share: 32,
+  },
+  {
+    num: '02',
+    title: '名井南 Fendi',
+    platform: '抖音',
+    desc: '以名井南为素材的图文。',
+    cover: 'post-02.jpg',
+    link: 'https://v.douyin.com/Y2w1gW4m3QU/',
+    tags: ['#名井南', '#mina', '#twice', '#图文'],
+    play: 45000,
+    like: 4957,
+    comment: 27,
+    save: 389,
+    share: 315,
+  },
+  {
+    num: '03',
+    title: '神秘蓝衣女子',
+    platform: '抖音',
+    desc: '以 TWICE 三位成员为素材做的图文向内容。',
+    cover: 'post-03.jpg',
+    link: 'https://v.douyin.com/975n4hqZfwE/',
+    tags: ['#twice', '#mina', '#sana', '#周子瑜'],
+    play: 9639,
+    like: 1139,
+    comment: 30,
+    save: 47,
+    share: 36,
   },
 ];
 
