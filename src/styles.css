@@ -1412,7 +1412,7 @@ body { background: #fff; color: var(--ink); }
 .bow-sticker { filter: drop-shadow(0 5px 8px rgba(0,0,0,.18)); }
 .resume-head, .about-lead { background: #f7f7f7; }
 .resume-head { padding-top: 148px; }
-.avatar { border-radius: 2px; border-color: #d2d2d2; filter: grayscale(100%); }
+.avatar { border-radius: 2px; border-color: #d2d2d2; filter: none; }
 .resume-head .tagline { letter-spacing: .04em; }
 .chip { border-radius: 2px; background: #fff; border-color: #d5d5d5; }
 .chip:hover { background: #111; color: #fff; }
