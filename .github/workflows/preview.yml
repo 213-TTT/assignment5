@@ -1,0 +1,63 @@
+name: Preview redesign on GitHub Pages
+
+on:
+  push:
+    branches:
+      - redesign/korean-black-white
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy-preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout redesign branch
+        uses: actions/checkout@v4
+        with:
+          ref: redesign/korean-black-white
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install redesign dependencies
+        run: npm ci
+
+      - name: Build redesign preview
+        run: npm run build -- --base=/assignment5/preview/ --outDir=dist-preview
+
+      - name: Fetch and build current production site
+        run: |
+          git worktree add /tmp/production origin/main
+          npm ci --prefix /tmp/production
+          npm run build --prefix /tmp/production -- --outDir=/tmp/production-dist
+
+      - name: Combine production site and isolated preview
+        run: |
+          mkdir -p dist
+          cp -a /tmp/production-dist/. dist/
+          mkdir -p dist/preview
+          cp -a dist-preview/. dist/preview/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy preview without replacing production content
+        id: deployment
+        uses: actions/deploy-pages@v4
