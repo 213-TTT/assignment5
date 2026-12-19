@@ -86,6 +86,46 @@ export const works = [
   },
 ];
 
+// Mental Canvas 空间绘画作品：把 mp4 放进 public/images/，填上 video 文件名即可
+export const mcWorks = [
+  {
+    num: '01',
+    title: '作品名称待补充',
+    desc: '一句话说明这个作品的画面与空间层次（待补充）。',
+    video: '',
+    poster: '',
+  },
+  {
+    num: '02',
+    title: '作品名称待补充',
+    desc: '一句话说明这个作品的画面与空间层次（待补充）。',
+    video: '',
+    poster: '',
+  },
+];
+
+// 流量较好的短视频：封面图放进 public/images/，link 填抖音视频链接
+export const shorts = [
+  {
+    num: '01',
+    title: '视频标题待补充',
+    desc: '这条视频的内容概述（待补充）。',
+    cover: '',
+    link: '',
+    like: '—',
+    play: '—',
+  },
+  {
+    num: '02',
+    title: '视频标题待补充',
+    desc: '这条视频的内容概述（待补充）。',
+    cover: '',
+    link: '',
+    like: '—',
+    play: '—',
+  },
+];
+
 export const navItems = [
   { label: '首页', href: 'index.html' },
   { label: '简历', href: 'index01.html' },
